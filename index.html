@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>作品ギャラリー｜ゲームクリエイターコース</title>
+<meta name="description" content="ICT個別指導クロキジュク ゲームクリエイターコースの生徒が作ったゲームを遊べます。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=DotGothic16&family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 子どもの作品を誇らしく並べる、ゲームセンターの棚のような明るさ
+   IDEA: ゲームソフトのパッケージ棚。生徒ごとの「ソフト棚」、作品はカセットのラベルのように並ぶ
+   PICTURE: 各ゲームのバナー画像そのもの。上段は生徒カード、下段は作品カード
+   COLOUR/TYPE: 白地・墨・ゲームクリエイターズの赤。見出しZen Maru Gothic、Lv表示はDotGothic16
+   LAYOUT: 中央1200px、カードはauto-fillのグリッド。スマホは1〜2列 */
+:root{--bg:#ffffff;--paper:#f5f3ef;--ink:#1d1b1a;--mute:#6a6460;--line:#e4dfd8;--red:#d7262e;--red2:#a8141b;--gold:#ffcf3f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "BIZ UDPGothic",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(4vw,16px)}
+header{border-bottom:4px solid var(--ink);background:var(--bg)}
+.hd{display:flex;align-items:center;gap:14px 24px;flex-wrap:wrap;padding-block:18px}
+.hd img{height:44px;width:auto}
+.hd .course{font-size:14px;color:var(--mute);font-weight:700}
+.hero{background:var(--red);color:#fff;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 1px 1px,rgba(255,255,255,.18) 1.5px,transparent 2px) 0 0/18px 18px;pointer-events:none}
+.hero .wrap{position:relative;z-index:1;padding-block:clamp(28px,5vw,56px)}
+h1,h2{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5.5vw,52px)}
+.hero p{margin:12px 0 0;font-size:17px;max-width:40em}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.stats span{font-family:"DotGothic16",monospace;background:rgba(0,0,0,.22);border-radius:8px;padding:4px 12px;font-size:16px;white-space:nowrap}
+main.wrap{padding-block:clamp(24px,4vw,48px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:22px}
+.card{display:flex;flex-direction:column;background:var(--bg);border:3px solid var(--ink);border-radius:14px;overflow:hidden;text-decoration:none;box-shadow:0 5px 0 var(--ink);transition:transform .12s,box-shadow .12s}
+.card:hover,.card:focus-visible{transform:translateY(-3px);box-shadow:0 8px 0 var(--ink)}
+.card:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.shot{aspect-ratio:34/13;background:var(--paper);border-bottom:3px solid var(--ink);position:relative}
+.shot img{width:100%;height:100%;object-fit:cover}
+.shot .more{position:absolute;right:8px;bottom:8px;background:var(--ink);color:#fff;font-family:"DotGothic16",monospace;font-size:14px;padding:2px 10px;border-radius:6px}
+.body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.name{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:24px;line-height:1.2;overflow-wrap:anywhere}
+.lvs{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.lv{font-family:"DotGothic16",monospace;font-size:14px;border:2px solid var(--ink);border-radius:6px;padding:0 7px;white-space:nowrap;background:var(--paper)}
+.msg{color:var(--mute);font-size:15px;margin:0}
+.back{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-weight:700;text-decoration:none;color:#fff;border:2px solid #fff;border-radius:10px;padding:6px 16px;margin-bottom:18px}
+.back:hover{background:rgba(255,255,255,.15)}
+.game .ttl{font-family:"Zen Maru Gothic",sans-serif;font-weight:900;font-size:21px;line-height:1.25}
+.game .orig{font-size:13px;color:var(--mute)}
+.game p{margin:0;font-size:15px}
+.play{margin-top:auto;display:flex;justify-content:center;align-items:center;gap:8px;min-height:48px;background:var(--red);color:#fff;border-radius:10px;font-family:"DotGothic16",monospace;font-size:20px;letter-spacing:.05em}
+.card.game:hover .play{background:var(--red2)}
+.note{background:var(--paper);border-radius:12px;padding:14px 18px;margin-top:32px;font-size:15px;color:var(--mute)}
+.empty{text-align:center;padding:48px 16px;border:3px dashed var(--line);border-radius:14px;color:var(--mute)}
+footer{border-top:1px solid var(--line);padding-block:24px;font-size:14px;color:var(--mute)}
+@media(prefers-reduced-motion:reduce){.card{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap hd">
+  <a href="./" aria-label="作品ギャラリーのトップへ"><img src="img/logo.png" alt="ゲームクリエイターズ" width="200" height="64"></a>
+  <span class="course">ICT個別指導クロキジュク　ゲームクリエイターコース</span>
+</div></header>
+
+<section class="hero"><div class="wrap" id="hero"></div></section>
+<main class="wrap" id="main"></main>
+
+<footer><div class="wrap">
+  © ICT個別指導クロキジュク（長崎県西彼杵郡長与町）。作品は生徒がプログラミングして作ったものです。
+</div></footer>
+
+<script src="data.js"></script>
+<script>
+{
+const LEVELS=["ゴールドレイン","よけろ！モンスター","はしれ！モンスター","にげろ！モンスター","はこべ！石板","オートラビリンス","バトれ！モンスタータワー","のぼれ！モンスタータワー","君から生まれる物語","ドラゴンライド","たおせ！GCサバイバーズ"];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pad=n=>String(n).padStart(2,"0");
+const list=(typeof STUDENTS!=="undefined"&&Array.isArray(STUDENTS)?STUDENTS:[]).filter(s=>s&&s.id&&s.name);
+list.forEach(s=>{s.games=(s.games||[]).filter(g=>g&&Number.isInteger(g.lv)&&LEVELS[g.lv]).sort((a,b)=>a.lv-b.lv)});
+const total=list.reduce((a,s)=>a+s.games.length,0);
+const img=lv=>`img/lv${pad(lv)}.png`;
+const url=(s,g)=>`/${encodeURIComponent(s.id)}/${g.path?g.path.split("/").map(encodeURIComponent).join("/"):`lv${pad(g.lv)}/main.html`}`;
+const lvTag=lv=>`<span class="lv">Lv${pad(lv)}</span>`;
+
+function top(){
+  document.title="作品ギャラリー｜ゲームクリエイターコース";
+  document.getElementById("hero").innerHTML=`<h1>みんなの作品ギャラリー</h1><p>ゲームクリエイターコースの生徒が、自分でプログラミングして作ったゲームです。名前をクリックすると、その人の作品で遊べます。</p><div class="stats"><span>クリエイター ${list.length}人</span><span>作品 ${total}本</span></div>`;
+  document.getElementById("main").innerHTML=list.length?`<div class="grid">${list.map(s=>{const last=s.games[s.games.length-1];return `<a class="card" href="?s=${encodeURIComponent(s.id)}" data-s="${esc(s.id)}"><div class="shot">${last?`<img src="${img(last.lv)}" alt="" loading="lazy">`:""}${s.games.length>1?`<span class="more">${s.games.length}本</span>`:""}</div><div class="body"><div class="name">${esc(s.name)}</div>${s.message?`<p class="msg">${esc(s.message)}</p>`:""}<div class="lvs">${s.games.map(g=>lvTag(g.lv)).join("")}</div></div></a>`}).join("")}</div>`
+    :`<div class="empty">まだ作品がありません。もうすぐ公開予定です！</div>`;
+}
+function student(s){
+  document.title=`${s.name}の作品｜作品ギャラリー`;
+  document.getElementById("hero").innerHTML=`<a class="back" href="./" data-top>← みんなの作品</a><h1>${esc(s.name)}</h1>${s.message?`<p>${esc(s.message)}</p>`:""}<div class="stats"><span>作品 ${s.games.length}本</span></div>`;
+  document.getElementById("main").innerHTML=(s.games.length?`<div class="grid">${s.games.map(g=>{const t=g.title||LEVELS[g.lv];return `<a class="card game" href="${esc(url(s,g))}" target="_blank" rel="noopener"><div class="shot"><img src="${img(g.lv)}" alt="" loading="lazy"></div><div class="body"><div>${lvTag(g.lv)}</div><div class="ttl">${esc(t)}</div>${g.title&&g.title!==LEVELS[g.lv]?`<div class="orig">もとのゲーム：${esc(LEVELS[g.lv])}</div>`:""}${g.comment?`<p>${esc(g.comment)}</p>`:""}<span class="play">▶ あそぶ</span></div></a>`}).join("")}</div>`
+    :`<div class="empty">作品はもうすぐ公開予定です！</div>`)
+    +`<div class="note">ゲームは新しいタブで開きます。キーボードで操作するゲームが多いので、パソコンでのプレイがおすすめです。音が出るので音量に気をつけてね。</div>`;
+}
+function route(){
+  const id=new URLSearchParams(location.search).get("s");
+  const s=id&&list.find(x=>x.id===id);
+  s?student(s):top();
+}
+document.addEventListener("click",e=>{
+  const a=e.target.closest("a[data-s],a[data-top]");if(!a||e.metaKey||e.ctrlKey||e.shiftKey)return;
+  e.preventDefault();history.pushState(null,"",a.dataset.s?`?s=${encodeURIComponent(a.dataset.s)}`:location.pathname);route();scrollTo(0,0);
+});
+addEventListener("popstate",route);
+route();
+}
+</script>
+</body>
+</html>
